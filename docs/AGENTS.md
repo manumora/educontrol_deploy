@@ -107,4 +107,15 @@ Por ejemplo, para avisar sólo cuando la contraseña ya sea inservible, sin mole
 }
 ```
 
+### 7. Alumno Asignado en la Pantalla de Inicio
+Si el equipo tiene una asignación activa (de aula o un préstamo), la pantalla de inicio de sesión muestra una tarjeta con la foto, el nombre y los apellidos del alumno. El funcionamiento se explica en [Inventario](./INVENTORY.md#alumno-asignado-en-la-pantalla-de-inicio).
+
+Viene **activado por defecto**. Para desactivarlo en un equipo concreto basta con añadir a su `agent_config.json`:
+
+```json
+"show_assignment_on_login": false
+```
+
+Al reiniciar el agente con la opción desactivada, se quita la tarjeta si ya estaba puesta y la pantalla de inicio vuelve a ser la original (se verá la próxima vez que aparezca). El agente informa al servidor de que lo tiene desactivado, así que el servidor deja de enviarle el alumno aunque el equipo siga teniendo una asignación.
+
 [Volver](../README.md)

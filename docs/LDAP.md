@@ -13,6 +13,7 @@ Gestión integral de las cuentas de usuario de la organización. Permite adminis
 Administración de los objetos de equipo registrados en el directorio. Esta gestión es clave para que el sistema de autorenombrado de los agentes funcione correctamente.
 
 - **Soporte Multired:** Permite registrar equipos asignando IPs tanto de la **red troncal** del centro como de la numeración IP de la **red WiFi Educarex**.
+- **Dos MAC en la red troncal:** En la red INTERNAL el formulario tiene dos campos, **MAC Ethernet** y **MAC WiFi**, para equipos fijos con dos interfaces (por ejemplo, los all-in-one). Basta con rellenar uno. La MAC WiFi se guarda en el grupo DHCP `wifi-group` (igual que en ControlIES), con la misma IP fija. En la red WiFi Educarex (EDU) sigue habiendo un único campo MAC.
 - **Gestión Inteligente de IPs:** Si al intentar registrar un nuevo equipo la dirección IP solicitada ya se encuentra ocupada, EduControl **recomienda automáticamente una IP alternativa** que esté libre, evitando conflictos de red.
 
 ![Ejemplo de Alta de Dispositivo](./img/ldap.png)

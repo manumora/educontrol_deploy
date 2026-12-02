@@ -445,6 +445,7 @@ Las impresoras conectadas por USB a un equipo, o instaladas en él apuntando dir
 - Solo se registran con el módulo de impresión activo.
 - El número de hojas es el que anota CUPS (caras impresas): en una impresora a dos caras puede ser el doble de las hojas reales.
 - El agente configura el `page_log` del CUPS del equipo (`PageLog` en `cups-files.conf` y `PageLogFormat` en `cupsd.conf`). Si tiene que reiniciar CUPS para aplicarlo, espera a que no haya trabajos en curso.
+- Aunque el registro esté desactivado, el agente añade `root` a `SystemGroup` en `cups-files.conf` si falta: sin él, CUPS 2.4 rechaza con *forbidden* el `lpadmin` con el que el agente instala las colas. El reinicio de CUPS también espera a que no haya trabajos.
 - Si el envío falla (servidor caído, sin red), el agente lo reintenta: no se pierden trabajos y EduControl descarta los duplicados.
 - Se puede desactivar en un equipo con `"print_tracking": false` en su `agent_config.json`.
 
