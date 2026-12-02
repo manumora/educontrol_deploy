@@ -114,6 +114,36 @@ if [ -f "$BACKUP_CONFIG" ]; then
     log_success "Configuración anterior preservada"
 fi
 
+# Añadir parámetros nuevos que falten en agent_config.json (sin tocar los existentes)
+if [ -f "$CONFIG_FILE" ]; then
+    log_info "Comprobando parámetros de agent_config.json..."
+    if ! command -v python3 &> /dev/null; then
+        log_warning "python3 no está disponible: añade a mano \"show_assignment_on_login\": true en $CONFIG_FILE"
+    elif RESULT=$(python3 - "$CONFIG_FILE" 2>/dev/null <<'EOF'
+import json, sys
+path = sys.argv[1]
+with open(path, encoding='utf-8') as fh:
+    config = json.load(fh)
+if 'show_assignment_on_login' in config:
+    print('present')
+else:
+    config['show_assignment_on_login'] = True
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump(config, fh, indent=2, ensure_ascii=False)
+        fh.write('\n')
+    print('added')
+EOF
+    ); then
+        if [ "$RESULT" = "added" ]; then
+            log_success "Añadido \"show_assignment_on_login\": true a agent_config.json"
+        else
+            log_success "agent_config.json ya tiene \"show_assignment_on_login\""
+        fi
+    else
+        log_warning "No se pudo leer $CONFIG_FILE (¿JSON no válido?): revisa el fichero y añade \"show_assignment_on_login\": true"
+    fi
+fi
+
 log_success "Archivo descomprimido correctamente"
 
 # ========================================

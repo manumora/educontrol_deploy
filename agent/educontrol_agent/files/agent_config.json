@@ -11,5 +11,6 @@
   "verify_ssl": false,
   "vnc_enabled": true,
   "puppet_check_enabled": true,
-  "printing": true
+  "printing": true,
+  "show_assignment_on_login": true
 }
