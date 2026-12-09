@@ -396,6 +396,17 @@ ensure_env_var "EDUCONTROL_PRINT_TOKEN" "" \
 "Impresión centralizada: token del usuario de servicio educontrol-print.
 Se genera en EduControl: Configuración -> Tokens API -> Crear token del usuario educontrol-print."
 
+# Opcionales: solo los usa el servidor MCP (agentes IA). Vacíos, el resto de EduControl funciona
+# igual, así que no cuentan para el aviso final.
+MCP_ADDED_BEFORE=$ENV_VARS_ADDED
+ensure_env_var "EDUCONTROL_API_TOKEN" "" \
+"Opcional, solo para el servidor MCP (agentes IA): token de la cuenta de servicio del MCP.
+Si no usas el MCP, déjalo vacío. Ver docs/MCP.md."
+ensure_env_var "EDUCONTROL_MCP_GATEWAY_TOKEN" "" \
+"Opcional, solo para el servidor MCP (agentes IA): token que deben enviar los clientes MCP.
+Si no usas el MCP, déjalo vacío. Ver docs/MCP.md."
+ENV_VARS_ADDED=$MCP_ADDED_BEFORE
+
 # Valores que genera el propio script: se rellenan si faltan o están vacíos y no se tocan
 # si ya tienen valor. No cuentan para el aviso final porque no hay que completarlos.
 # Uso: ensure_env_generated NOMBRE VALOR "comentario"
